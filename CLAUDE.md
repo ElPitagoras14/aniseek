@@ -29,7 +29,7 @@ Recurrir a `Grep` o `Read` cuando codegraph no aplica: archivos que no son códi
 
 ## OpenSpec
 
-- Antes de aplicar un change de OpenSpec (`/opsx:apply`), hay que estar en una rama nueva creada a partir de `main` actualizada. Nunca implementar directamente sobre `main`.
+- Antes de aplicar un change de OpenSpec (`/openspec-apply-change`), hay que estar en una rama nueva creada a partir de `main` actualizada. Nunca implementar directamente sobre `main`.
 - La rama no debe tener upstream hacia `main`: crearla sin `--track` y, al publicarla, usar `git push -u origin <rama>` para que apunte a su propia rama remota.
 
 ## Versiones

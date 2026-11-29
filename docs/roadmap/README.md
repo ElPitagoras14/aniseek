@@ -23,7 +23,7 @@ Planning notes for Ani Seek, agreed on 2026-10-16 and reorganized on 2026-11-11.
 
 ## Working rules (from `CLAUDE.md`)
 
-- Each item is implemented as one or more OpenSpec changes (`/opsx:propose`, then `/opsx:apply`).
+- Each item is implemented as one or more OpenSpec changes (`/openspec-propose`, then `/openspec-apply-change`).
 - Apply a change only on a new branch created from an up-to-date `main`, without `--track`; publish it with `git push -u origin <branch>`.
 - Bump `VERSION` (repo root, strictly greater semver) in the same PR when it deserves a release.
 - Conventional commits in English, short description, no `Co-Authored-By`, and only when the user asks.
