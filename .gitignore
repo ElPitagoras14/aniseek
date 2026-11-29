@@ -192,5 +192,3 @@ frontend/public/config.js
 
 # Dev tools
 /tasks/
-# Skillshare (registro local de copias)
-.claude/skills/.skillshare-manifest.json
