@@ -17,6 +17,14 @@ interface DownloadsListProps {
 	q: string;
 }
 
+function EmptyNotice({ children }: { children: string }) {
+	return (
+		<div className="rounded-xl border border-dashed p-6">
+			<p className="text-sm text-muted-foreground">{children}</p>
+		</div>
+	);
+}
+
 export function DownloadsList({
 	data,
 	isLoading,
@@ -31,73 +39,51 @@ export function DownloadsList({
 }: DownloadsListProps) {
 	if (isLoading) {
 		return (
-			<div className="border rounded-lg overflow-hidden">
-				<div className="overflow-x-auto">
-					<div className="md:min-w-[700px]">
-						{Array.from({ length: 5 }).map((_, i) => (
-							// biome-ignore lint/suspicious/noArrayIndexKey: static skeleton list
-							<DownloadRowSkeleton key={i} />
-						))}
-					</div>
-				</div>
+			<div className="overflow-hidden rounded-lg border">
+				{Array.from({ length: 6 }).map((_, i) => (
+					// biome-ignore lint/suspicious/noArrayIndexKey: static skeleton list
+					<DownloadRowSkeleton key={i} />
+				))}
 			</div>
 		);
 	}
 
 	if (isError) {
 		return (
-			<p className="text-destructive text-sm">
+			<p className="text-sm text-destructive">
 				{error?.message ?? "Failed to load downloads"}
 			</p>
 		);
 	}
 
-	if (!data) {
-		return <p className="text-muted-foreground text-sm">No downloads yet.</p>;
-	}
-
-	if (data.items.length === 0) {
+	if (!data || data.items.length === 0) {
 		return (
-			<p className="text-muted-foreground text-sm">
+			<EmptyNotice>
 				{q ? "No downloads match your search." : "No downloads yet."}
-			</p>
+			</EmptyNotice>
 		);
 	}
 
 	return (
-		<div className="flex flex-col">
-			<div className="border rounded-lg overflow-hidden">
-				<div className="overflow-x-auto">
-					<div className="md:min-w-[800px]">
-						<div
-							className={`hidden md:grid ${ROW_COLS} gap-4 px-4 py-2 border-b bg-muted/40`}
-						>
-							<span className="text-xs font-medium text-muted-foreground text-center">
-								Poster
-							</span>
-							<span className="text-xs font-medium text-muted-foreground">
-								Title
-							</span>
-							<span className="text-xs font-medium text-muted-foreground text-center">
-								Episode
-							</span>
-							<span className="text-xs font-medium text-muted-foreground text-center">
-								Status
-							</span>
-							<span className="text-xs font-medium text-muted-foreground text-center">
-								Size
-							</span>
-							<span />
-						</div>
-						{data.items.map((item) => (
-							<DownloadRow
-								key={item.id}
-								item={item}
-								progress={item.jobId ? progressMap[item.jobId] : undefined}
-							/>
-						))}
-					</div>
+		<div className="flex flex-col gap-4">
+			<div className="overflow-hidden rounded-lg border">
+				<div
+					className={`hidden gap-x-4 border-b bg-muted/40 px-4 py-2 text-xs font-medium text-muted-foreground md:grid ${ROW_COLS}`}
+				>
+					<span className="col-span-2">Title</span>
+					<span>Episode</span>
+					<span>Status</span>
+					<span className="text-right">Size</span>
+					<span />
 				</div>
+				{data.items.map((item, i) => (
+					<DownloadRow
+						key={item.id}
+						item={item}
+						index={i}
+						progress={item.jobId ? progressMap[item.jobId] : undefined}
+					/>
+				))}
 			</div>
 			<DownloadsPagination
 				page={page}

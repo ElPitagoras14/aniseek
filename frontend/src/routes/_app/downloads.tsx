@@ -1,8 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
+import { StickyToolbar } from "@/components/sticky-toolbar";
 import { downloadsQueryOptions } from "@/features/downloads/api";
 import { DownloadsHeader } from "@/features/downloads/components/downloads-header";
 import { DownloadsList } from "@/features/downloads/components/downloads-list";
+import { DownloadsSearchInput } from "@/features/downloads/components/downloads-search-input";
 import { useDownloadProgress } from "@/features/downloads/hooks/use-download-progress";
 
 const VALID_LIMITS = [5, 10, 20, 50] as const;
@@ -41,25 +43,36 @@ function DownloadsPage() {
 	const progressMap = useDownloadProgress(activeJobIds);
 
 	return (
-		<div className="p-4 md:p-6 flex flex-col gap-6">
-			<DownloadsHeader
-				defaultValue={q}
-				onSearch={(next) => navigate({ search: { q: next, page: 1, limit } })}
-			/>
-			<DownloadsList
-				data={data}
-				isLoading={isLoading}
-				isError={isError}
-				error={error}
-				progressMap={progressMap}
-				page={page}
-				limit={limit}
-				onPageChange={(p) => navigate({ search: { q, page: p, limit } })}
-				onLimitChange={(l) =>
-					navigate({ search: { q, page: 1, limit: l as PageLimit } })
-				}
-				q={q}
-			/>
+		<div className="flex flex-col">
+			<StickyToolbar className="flex flex-col gap-3">
+				<DownloadsHeader
+					count={data?.total}
+					isLoading={isLoading}
+					searching={q.trim().length > 0}
+				/>
+				<DownloadsSearchInput
+					defaultValue={q}
+					onDebouncedChange={(next) =>
+						navigate({ search: { q: next, page: 1, limit } })
+					}
+				/>
+			</StickyToolbar>
+			<div className="p-4 md:p-6">
+				<DownloadsList
+					data={data}
+					isLoading={isLoading}
+					isError={isError}
+					error={error}
+					progressMap={progressMap}
+					page={page}
+					limit={limit}
+					onPageChange={(p) => navigate({ search: { q, page: p, limit } })}
+					onLimitChange={(l) =>
+						navigate({ search: { q, page: 1, limit: l as PageLimit } })
+					}
+					q={q}
+				/>
+			</div>
 		</div>
 	);
 }
