@@ -52,7 +52,7 @@ export function SavedFilters({
 					value={search}
 					onChange={(e) => onSearchChange(e.target.value)}
 					placeholder="Filter saved animes..."
-					className="pl-9"
+					className="h-10 pl-9"
 				/>
 			</div>
 			<div className="flex gap-2">
@@ -60,7 +60,7 @@ export function SavedFilters({
 					value={status}
 					onValueChange={(v) => onStatusChange(v as StatusFilter)}
 				>
-					<SelectTrigger className="w-[160px]">
+					<SelectTrigger className="h-10 w-[160px]">
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
@@ -71,7 +71,7 @@ export function SavedFilters({
 				</Select>
 				<DropdownMenu>
 					<DropdownMenuTrigger asChild>
-						<Button variant="outline" className="gap-2">
+						<Button variant="outline" className="h-10 gap-2">
 							<ArrowUpDown className="size-4" />
 							<span className="hidden sm:inline">{SORT_LABEL[sortKey]}</span>
 						</Button>

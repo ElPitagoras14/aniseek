@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
+import { StickyToolbar } from "@/components/sticky-toolbar";
 import { savedAnimesQueryOptions } from "@/features/saved/api";
 import { SavedFilters } from "@/features/saved/components/saved-filters";
 import { SavedHeader } from "@/features/saved/components/saved-header";
@@ -65,23 +66,27 @@ function SavedPage() {
 	const hasFilters = search.trim().length > 0 || status !== "all";
 
 	return (
-		<div className="p-4 md:p-6 flex flex-col gap-6">
-			<SavedHeader count={data?.length} isLoading={isLoading} />
-			<SavedFilters
-				search={search}
-				onSearchChange={setSearch}
-				sort={sort}
-				onSortChange={setSort}
-				status={status}
-				onStatusChange={setStatus}
-			/>
-			<SavedResults
-				data={displayed}
-				isLoading={isLoading}
-				isError={isError}
-				error={error}
-				hasFilters={hasFilters}
-			/>
+		<div className="flex flex-col">
+			<StickyToolbar className="flex flex-col gap-3">
+				<SavedHeader count={data?.length} isLoading={isLoading} />
+				<SavedFilters
+					search={search}
+					onSearchChange={setSearch}
+					sort={sort}
+					onSortChange={setSort}
+					status={status}
+					onStatusChange={setStatus}
+				/>
+			</StickyToolbar>
+			<div className="p-4 md:p-6">
+				<SavedResults
+					data={displayed}
+					isLoading={isLoading}
+					isError={isError}
+					error={error}
+					hasFilters={hasFilters}
+				/>
+			</div>
 		</div>
 	);
 }
