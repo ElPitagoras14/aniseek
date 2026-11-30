@@ -2,7 +2,7 @@
 
 Every release has a `## X.Y.Z` section, where `X.Y.Z` is the content of `VERSION`. The release pipeline publishes that section as the body of the GitHub release, and fails before building anything if it is missing. Earlier releases are summarized below by milestone; the rest are listed in [GitHub Releases](https://github.com/ElPitagoras14/aniseek/releases). Upgrade steps for each milestone are in [`docs/upgrading.md`](docs/upgrading.md).
 
-## 3.3.1
+## 3.4.0
 
 ### Added
 
