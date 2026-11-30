@@ -2,35 +2,29 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export function AnimeDetailSkeleton() {
 	return (
-		<div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-			{/* Left column: poster skeleton */}
-			<div className="grid grid-cols-[7rem_1fr] gap-4 md:flex md:flex-col">
-				<Skeleton className="aspect-2/3 w-full rounded-md" />
-				<div className="flex min-w-0 flex-col justify-center gap-3 md:contents">
-					<Skeleton className="h-6 w-24" />
-					<div className="flex flex-wrap gap-2">
-						<Skeleton className="h-5 w-16" />
-						<Skeleton className="h-5 w-20" />
-						<Skeleton className="h-5 w-14" />
+		<div className="mx-auto w-full max-w-6xl px-4 py-6 md:px-10 md:py-10">
+			<div className="grid grid-cols-[7.5rem_1fr] gap-5 md:grid-cols-[12.5rem_1fr] md:gap-10">
+				<Skeleton className="aspect-2/3 w-full rounded-xl" />
+				<div className="flex flex-col justify-end gap-3">
+					<Skeleton className="h-6 w-28 rounded-full" />
+					<Skeleton className="h-9 w-full md:h-14 md:w-3/4" />
+					<Skeleton className="h-4 w-40" />
+					<div className="mt-2 flex gap-2">
+						<Skeleton className="h-9 w-24" />
+						<Skeleton className="h-9 w-32" />
 					</div>
 				</div>
 			</div>
-			{/* Right column: content skeleton */}
-			<div className="md:col-span-3 flex flex-col gap-4">
-				<div className="flex justify-between items-start gap-4">
-					<div className="flex flex-col gap-2">
-						<Skeleton className="h-8 w-44 md:w-64" />
-						<Skeleton className="h-4 w-36 md:w-48" />
-					</div>
-					<Skeleton className="h-9 w-28 shrink-0 md:w-36" />
-				</div>
-				<div className="flex gap-2">
-					<Skeleton className="h-10 w-28" />
-					<Skeleton className="h-10 w-28" />
-				</div>
-				<Skeleton className="h-4 w-full" />
-				<Skeleton className="h-4 w-full" />
-				<Skeleton className="h-4 w-3/4" />
+			<div className="mt-8 flex flex-col gap-3">
+				<Skeleton className="h-4 w-full max-w-2xl" />
+				<Skeleton className="h-4 w-full max-w-2xl" />
+				<Skeleton className="h-4 w-2/3 max-w-2xl" />
+			</div>
+			<div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+				{Array.from({ length: 5 }, (_, i) => (
+					// biome-ignore lint/suspicious/noArrayIndexKey: static placeholders
+					<Skeleton key={i} className="h-24 rounded-lg" />
+				))}
 			</div>
 		</div>
 	);
