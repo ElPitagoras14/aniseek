@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
+import { StickyToolbar } from "@/components/sticky-toolbar";
 import { searchAnimes } from "@/features/search/api";
 import { SearchForm } from "@/features/search/components/search-form";
 import { SearchResults } from "@/features/search/components/search-results";
@@ -31,22 +32,31 @@ function SearchPage() {
 	})();
 
 	return (
-		<div className="p-4 md:p-6 flex flex-col gap-6">
-			<div className="flex flex-col gap-1">
-				<h1 className="text-2xl font-semibold">Search</h1>
-				<p className="text-sm text-muted-foreground">{subtitle}</p>
+		<div className="flex flex-col">
+			<StickyToolbar>
+				<div className="flex flex-col gap-2.5 md:flex-row md:items-center md:gap-6">
+					<h1 className="text-2xl font-semibold md:min-w-24">Search</h1>
+					<SearchForm
+						defaultValue={query}
+						onSubmit={(q) => navigate({ search: { query: q } })}
+					/>
+				</div>
+				<p
+					className="mt-2 text-sm text-muted-foreground md:ml-[7.5rem]"
+					aria-live="polite"
+				>
+					{subtitle}
+				</p>
+			</StickyToolbar>
+			<div className="p-4 md:p-6">
+				<SearchResults
+					query={query}
+					data={data}
+					isLoading={isLoading}
+					isError={isError}
+					error={error}
+				/>
 			</div>
-			<SearchForm
-				defaultValue={query}
-				onSubmit={(q) => navigate({ search: { query: q } })}
-			/>
-			<SearchResults
-				query={query}
-				data={data}
-				isLoading={isLoading}
-				isError={isError}
-				error={error}
-			/>
 		</div>
 	);
 }
