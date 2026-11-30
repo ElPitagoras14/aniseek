@@ -60,7 +60,7 @@ export function SavedFilters({
 					value={status}
 					onValueChange={(v) => onStatusChange(v as StatusFilter)}
 				>
-					<SelectTrigger className="h-10 w-[160px]">
+					<SelectTrigger className="w-[160px] data-[size=default]:h-10">
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
