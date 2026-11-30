@@ -1,6 +1,7 @@
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import type { InEmissionAnime, WeekDay } from "../types";
-import { CalendarTableCard } from "./calendar-table-card";
+import { CalendarPosterCard } from "./calendar-poster-card";
 
 interface CalendarDayColumnProps {
 	day: WeekDay;
@@ -14,25 +15,45 @@ export function CalendarDayColumn({
 	isToday,
 }: CalendarDayColumnProps) {
 	return (
-		<div
+		<section
+			aria-label={day}
 			className={cn(
-				"flex flex-col gap-2 p-3 min-h-[160px] border-r last:border-r-0",
-				isToday && "bg-primary/5",
+				"flex min-h-[22rem] flex-col gap-3 p-3",
+				isToday && "bg-primary/10",
 			)}
 		>
-			<div
-				className={cn(
-					"text-sm font-semibold text-center pb-2 border-b",
-					isToday && "text-primary",
+			<header className="flex items-center justify-between gap-2">
+				<h2
+					className={cn(
+						"text-sm font-semibold",
+						isToday && "text-sidebar-primary",
+					)}
+				>
+					{day}
+				</h2>
+				{isToday ? (
+					<Badge variant="secondary">Today</Badge>
+				) : (
+					animes.length > 0 && (
+						<span className="text-xs tabular-nums text-muted-foreground">
+							{animes.length}
+						</span>
+					)
 				)}
-			>
-				{day}
-			</div>
-			<div className="flex flex-col gap-2">
-				{animes.map((anime) => (
-					<CalendarTableCard key={anime.id} anime={anime} />
-				))}
-			</div>
-		</div>
+			</header>
+			{animes.length === 0 ? (
+				<>
+					<div
+						aria-hidden="true"
+						className="aspect-[2/3] w-full rounded-lg border border-dashed opacity-40"
+					/>
+					<p className="sr-only">No animes airing on {day}.</p>
+				</>
+			) : (
+				animes.map((anime, i) => (
+					<CalendarPosterCard key={anime.id} anime={anime} index={i} />
+				))
+			)}
+		</section>
 	);
 }
