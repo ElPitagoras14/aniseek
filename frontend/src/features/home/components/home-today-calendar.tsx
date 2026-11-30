@@ -4,11 +4,15 @@ import { Calendar } from "lucide-react";
 import { useMemo } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { inEmissionQueryOptions } from "@/features/calendar/api";
 import { CalendarAnimeCard } from "@/features/calendar/components/calendar-anime-card";
 import { todayWeekday } from "../lib/today-weekday";
-import { HomeTodayCalendarSkeleton } from "./home-skeleton";
+import {
+	HomeEnter,
+	HomeRowsSkeleton,
+	HomeSectionError,
+	HomeSectionTitle,
+} from "./home-section";
 
 interface HomeTodayCalendarProps {
 	className?: string;
@@ -25,55 +29,36 @@ export function HomeTodayCalendar({ className }: HomeTodayCalendarProps) {
 		[data, today],
 	);
 
-	if (isLoading) {
-		return <HomeTodayCalendarSkeleton className={className} />;
-	}
-
-	if (isError) {
-		return (
-			<Card className={className}>
-				<CardContent className="flex items-center gap-3">
-					<p className="text-sm text-destructive">
-						Failed to load today's schedule.
-					</p>
-					<Button variant="outline" size="sm" onClick={() => refetch()}>
-						Retry
-					</Button>
-				</CardContent>
-			</Card>
-		);
-	}
-
 	return (
-		<Card className={className}>
-			<CardHeader>
-				<div className="flex items-center gap-2">
-					<Calendar className="size-4 text-muted-foreground" />
-					<CardTitle>Today</CardTitle>
-					<Badge variant="outline">{today}</Badge>
+		<HomeEnter i={3} className={`flex flex-col gap-3 ${className ?? ""}`}>
+			<HomeSectionTitle>
+				<Calendar className="size-4 text-muted-foreground" />
+				Today
+				<Badge variant="outline">{today}</Badge>
+			</HomeSectionTitle>
+			{isLoading ? (
+				<HomeRowsSkeleton rows={1} />
+			) : isError ? (
+				<HomeSectionError
+					message="Failed to load today's schedule."
+					onRetry={() => refetch()}
+				/>
+			) : todaysAnimes.length === 0 ? (
+				<div className="flex flex-col items-start gap-3 rounded-xl border border-dashed p-4 sm:flex-row sm:items-center sm:justify-between">
+					<p className="text-sm text-muted-foreground">
+						No animes airing today.
+					</p>
+					<Button variant="outline" size="sm" asChild>
+						<Link to="/calendar">Browse calendar</Link>
+					</Button>
 				</div>
-			</CardHeader>
-			<CardContent>
-				{todaysAnimes.length === 0 ? (
-					<div className="flex flex-col gap-2">
-						<p className="text-sm text-muted-foreground">
-							No animes airing today.
-						</p>
-						<Link
-							to="/calendar"
-							className="text-sm text-primary hover:underline w-fit"
-						>
-							Browse calendar
-						</Link>
-					</div>
-				) : (
-					<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-						{todaysAnimes.map((anime) => (
-							<CalendarAnimeCard key={anime.id} anime={anime} />
-						))}
-					</div>
-				)}
-			</CardContent>
-		</Card>
+			) : (
+				<div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+					{todaysAnimes.map((anime) => (
+						<CalendarAnimeCard key={anime.id} anime={anime} />
+					))}
+				</div>
+			)}
+		</HomeEnter>
 	);
 }
