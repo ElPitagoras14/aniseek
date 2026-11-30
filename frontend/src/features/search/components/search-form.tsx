@@ -18,12 +18,12 @@ export function SearchForm({ defaultValue = "", onSubmit }: SearchFormProps) {
 	};
 
 	return (
-		<form onSubmit={handleSubmit} className="flex gap-2 w-full max-w-2xl">
+		<form onSubmit={handleSubmit} className="flex gap-2 w-full max-w-xl">
 			<Input
 				value={value}
 				onChange={(e) => setValue(e.target.value)}
 				placeholder="Enter a search term..."
-				className="h-10 flex-1"
+				className="flex-1"
 			/>
 			<Button type="submit">
 				<Search className="size-4 mr-2" />
