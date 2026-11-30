@@ -29,13 +29,15 @@ export function DeleteAnimeDialog({ anime }: DeleteAnimeDialogProps) {
 		mutationFn: () => deleteAnimeStorage(anime.id),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: ["episodes", "storage"] });
-			toast.success(`"${anime.title}" eliminado`);
+			toast.success(`"${anime.title}" deleted`);
 			setOpen(false);
 		},
 		onError: (error) => {
 			const axiosError = error as AxiosError<{ message: string }>;
 			const message =
-				axiosError.response?.data?.message ?? axiosError.message ?? "Error";
+				axiosError.response?.data?.message ??
+				axiosError.message ??
+				"Delete failed";
 			toast.error(message);
 		},
 	});
@@ -47,18 +49,18 @@ export function DeleteAnimeDialog({ anime }: DeleteAnimeDialogProps) {
 					variant="ghost"
 					size="icon"
 					className="text-muted-foreground hover:text-destructive"
+					aria-label={`Delete ${anime.title}`}
 				>
 					<Trash2 className="h-4 w-4" />
 				</Button>
 			</DialogTrigger>
 			<DialogContent>
 				<DialogHeader>
-					<DialogTitle>Eliminar anime</DialogTitle>
+					<DialogTitle>Delete anime</DialogTitle>
 					<DialogDescription>
-						¿Eliminar{" "}
+						Delete{" "}
 						<span className="font-medium text-foreground">"{anime.title}"</span>{" "}
-						y liberar {formatBytes(anime.size)}? Esta acción no se puede
-						deshacer.
+						and free {formatBytes(anime.size)}? This can't be undone.
 					</DialogDescription>
 				</DialogHeader>
 				<DialogFooter>
@@ -67,14 +69,14 @@ export function DeleteAnimeDialog({ anime }: DeleteAnimeDialogProps) {
 						onClick={() => setOpen(false)}
 						disabled={mutation.isPending}
 					>
-						Cancelar
+						Cancel
 					</Button>
 					<Button
 						variant="destructive"
 						onClick={() => mutation.mutate()}
 						disabled={mutation.isPending}
 					>
-						{mutation.isPending ? "Eliminando…" : "Eliminar"}
+						{mutation.isPending ? "Deleting…" : "Delete"}
 					</Button>
 				</DialogFooter>
 			</DialogContent>
