@@ -44,8 +44,8 @@ export function CalendarGrid({
 	}
 
 	return (
-		<div className="border rounded-lg overflow-hidden">
-			<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
+		<div className="overflow-x-auto rounded-xl border bg-card/40">
+			<div className="grid min-w-[63rem] grid-cols-7 divide-x">
 				{WEEK_DAYS.map((day) => (
 					<CalendarDayColumn
 						key={day}
