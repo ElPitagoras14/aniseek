@@ -2,6 +2,21 @@
 
 Every release has a `## X.Y.Z` section, where `X.Y.Z` is the content of `VERSION`. The release pipeline publishes that section as the body of the GitHub release, and fails before building anything if it is missing. Earlier releases are summarized below by milestone; the rest are listed in [GitHub Releases](https://github.com/ElPitagoras14/aniseek/releases). Upgrade steps for each milestone are in [`docs/upgrading.md`](docs/upgrading.md).
 
+## 3.3.1
+
+### Added
+
+- **Download missing episodes.** The anime detail view has a **Download missing** button that queues every episode not yet downloaded, showing how many there are.
+
+### Changed
+
+- **Visual refresh of the web app.** The landing page, Home, Search, Saved, anime detail, Calendar, Downloads, Storage, Profile and User Management views were redesigned. They show the same information and keep the same actions.
+- Search and Saved share the same header layout, and their inputs, selects and buttons use the default control height.
+
+### Fixed
+
+- **Signing out in single-user mode** (`AUTH_ENABLED=False`) now goes to the landing page without asking for confirmation. Before, it went to `/login`, which sent the user straight back to Home.
+
 ## 3.3.0
 
 ### Added
