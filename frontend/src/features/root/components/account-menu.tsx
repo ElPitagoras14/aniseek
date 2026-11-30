@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { LogOut, UserRound } from "lucide-react";
 import { useState } from "react";
+import { useAuth } from "@/auth";
 import { Button } from "@/components/ui/button";
 import {
 	DropdownMenu,
@@ -10,13 +11,18 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { isAuthEnabled } from "@/config";
 import { useCurrentUser } from "@/features/access/hooks/use-current-user";
 import { accountNavigationData, isVisibleTo } from "../sidebar-data";
 import { LogoutDialog } from "./logout-dialog";
 
 export function AccountMenu() {
 	const { data: user } = useCurrentUser();
+	const { logout } = useAuth();
 	const [isLogoutOpen, setIsLogoutOpen] = useState(false);
+
+	// Single-user mode has no session to lose: skip the confirmation.
+	const requestLogout = () => (isAuthEnabled ? setIsLogoutOpen(true) : logout());
 
 	return (
 		<>
@@ -53,17 +59,16 @@ export function AccountMenu() {
 							</DropdownMenuItem>
 						))}
 					<DropdownMenuSeparator />
-					<DropdownMenuItem
-						variant="destructive"
-						onSelect={() => setIsLogoutOpen(true)}
-					>
+					<DropdownMenuItem variant="destructive" onSelect={requestLogout}>
 						<LogOut />
 						<span>Sign out</span>
 					</DropdownMenuItem>
 				</DropdownMenuContent>
 			</DropdownMenu>
 
-			<LogoutDialog open={isLogoutOpen} onOpenChange={setIsLogoutOpen} />
+			{isAuthEnabled && (
+				<LogoutDialog open={isLogoutOpen} onOpenChange={setIsLogoutOpen} />
+			)}
 		</>
 	);
 }

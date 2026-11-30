@@ -1,17 +1,23 @@
 import { LogOut, UserRound } from "lucide-react";
 import { useState } from "react";
+import { useAuth } from "@/auth";
 import { Button } from "@/components/ui/button";
 import {
 	SidebarMenu,
 	SidebarMenuButton,
 	SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { isAuthEnabled } from "@/config";
 import { useCurrentUser } from "@/features/access/hooks/use-current-user";
 import { LogoutDialog } from "./logout-dialog";
 
 export function NavUser() {
 	const { data: user } = useCurrentUser();
+	const { logout } = useAuth();
 	const [isLogoutOpen, setIsLogoutOpen] = useState(false);
+
+	// Single-user mode has no session to lose: skip the confirmation.
+	const requestLogout = () => (isAuthEnabled ? setIsLogoutOpen(true) : logout());
 
 	return (
 		<SidebarMenu>
@@ -32,9 +38,10 @@ export function NavUser() {
 						<Button
 							variant="ghost"
 							size="icon"
+							aria-label="Sign out"
 							onClick={(e) => {
 								e.stopPropagation();
-								setIsLogoutOpen(true);
+								requestLogout();
 							}}
 						>
 							<LogOut className="size-4" />
@@ -42,7 +49,9 @@ export function NavUser() {
 					</div>
 				</SidebarMenuButton>
 
-				<LogoutDialog open={isLogoutOpen} onOpenChange={setIsLogoutOpen} />
+				{isAuthEnabled && (
+					<LogoutDialog open={isLogoutOpen} onOpenChange={setIsLogoutOpen} />
+				)}
 			</SidebarMenuItem>
 		</SidebarMenu>
 	);

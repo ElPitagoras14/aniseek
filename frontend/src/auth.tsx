@@ -5,6 +5,7 @@ import {
 	useMemo,
 	useState,
 } from "react";
+import { isAuthEnabled } from "./config";
 
 interface User {
 	username: string;
@@ -73,7 +74,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 	const logout = useCallback(() => {
 		setStoredUser(null);
 		setUser(null);
-		window.location.href = "/login";
+		// Single-user mode has no login: /login would bounce straight back to /home.
+		window.location.href = isAuthEnabled ? "/login" : "/";
 	}, []);
 
 	const login = useCallback((token: string) => {
