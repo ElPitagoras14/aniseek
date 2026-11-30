@@ -1,9 +1,9 @@
 import { HardDrive } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import type { StorageResponse } from "@/features/storage/types";
 import { formatBytes } from "@/lib/format-bytes";
-import { HomeStorageSkeleton } from "./home-skeleton";
+import { HomeEnter, HomeSectionError } from "./home-section";
 
 interface HomeStorageProps {
 	className?: string;
@@ -20,59 +20,53 @@ export function HomeStorage({
 	isError,
 	onRetry,
 }: HomeStorageProps) {
-	if (isLoading) {
-		return <HomeStorageSkeleton className={className} />;
-	}
-
-	if (isError) {
-		return (
-			<Card className={className}>
-				<CardContent className="flex items-center gap-3">
-					<p className="text-sm text-destructive">
-						Failed to load storage info.
-					</p>
-					<Button variant="outline" size="sm" onClick={onRetry}>
-						Retry
-					</Button>
-				</CardContent>
-			</Card>
-		);
-	}
-
 	const top3 = (data?.items ?? []).slice(0, 3);
 
 	return (
-		<Card className={className}>
-			<CardHeader>
-				<div className="flex items-center justify-between gap-2">
+		<HomeEnter i={2} className={className}>
+			<Card className="gap-3">
+				<div className="flex items-center justify-between gap-2 px-4">
 					<div className="flex items-center gap-2">
 						<HardDrive className="size-4 text-muted-foreground" />
-						<CardTitle>Storage</CardTitle>
+						<h2 className="text-base font-medium">Storage</h2>
 					</div>
-					<span className="text-2xl font-bold">
-						{formatBytes(data?.totalSize ?? 0)}
-					</span>
+					{isLoading ? (
+						<Skeleton className="h-6 w-16" />
+					) : isError ? null : (
+						<span className="text-xl font-semibold tabular-nums">
+							{formatBytes(data?.totalSize ?? 0)}
+						</span>
+					)}
 				</div>
-			</CardHeader>
-			<CardContent>
-				{top3.length === 0 ? (
-					<p className="text-sm text-muted-foreground">No storage used yet.</p>
-				) : (
-					<ul className="flex flex-col gap-2">
-						{top3.map((item) => (
-							<li
-								key={item.id}
-								className="flex items-center justify-between gap-2"
-							>
-								<span className="text-sm truncate flex-1">{item.title}</span>
-								<span className="text-xs text-muted-foreground shrink-0">
-									{formatBytes(item.size)}
-								</span>
-							</li>
-						))}
-					</ul>
-				)}
-			</CardContent>
-		</Card>
+				<div className="px-4">
+					{isError ? (
+						<HomeSectionError
+							message="Failed to load storage info."
+							onRetry={onRetry}
+						/>
+					) : isLoading ? (
+						<Skeleton className="h-4 w-full" />
+					) : top3.length === 0 ? (
+						<p className="text-sm text-muted-foreground">
+							No storage used yet.
+						</p>
+					) : (
+						<ul className="flex flex-col gap-2">
+							{top3.map((item) => (
+								<li
+									key={item.id}
+									className="flex items-center justify-between gap-3"
+								>
+									<span className="flex-1 truncate text-sm">{item.title}</span>
+									<span className="shrink-0 text-xs text-muted-foreground tabular-nums">
+										{formatBytes(item.size)}
+									</span>
+								</li>
+							))}
+						</ul>
+					)}
+				</div>
+			</Card>
+		</HomeEnter>
 	);
 }

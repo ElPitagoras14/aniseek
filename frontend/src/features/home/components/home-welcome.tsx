@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
 import { useCurrentUser } from "@/features/access/hooks/use-current-user";
+import { cn } from "@/lib/utils";
+import { HomeEnter } from "./home-section";
 
 interface HomeWelcomeProps {
 	className?: string;
@@ -15,20 +16,16 @@ export function HomeWelcome({ className }: HomeWelcomeProps) {
 	}).format(new Date());
 
 	return (
-		<Card className={className}>
-			<CardContent className="flex flex-col gap-1">
-				<div className="flex items-center gap-2 min-w-0">
-					<span className="text-lg font-semibold truncate">
-						Welcome back, {username}
-					</span>
-					<Badge variant="secondary" className="capitalize shrink-0">
-						{role}
-					</Badge>
-				</div>
-				<span className="text-xs text-muted-foreground truncate">
-					{longDate}
-				</span>
-			</CardContent>
-		</Card>
+		<HomeEnter className={cn("flex min-w-0 flex-col gap-1", className)}>
+			<p className="text-xs text-muted-foreground">{longDate}</p>
+			<div className="flex min-w-0 items-center gap-2">
+				<h1 className="truncate text-2xl font-semibold tracking-tight">
+					Welcome back, {username}
+				</h1>
+				<Badge variant="secondary" className="shrink-0 capitalize">
+					{role}
+				</Badge>
+			</div>
+		</HomeEnter>
 	);
 }
