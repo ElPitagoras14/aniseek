@@ -1,12 +1,22 @@
 import { Loader2 } from "lucide-react";
+import { useEffect } from "react";
 import { useAuth } from "@/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useProfile } from "../hooks/use-profile";
 import { useUpdateUsername } from "../hooks/use-update-username";
 
 export function UsernameSection() {
 	const { user } = useAuth();
+	const { data: profile } = useProfile();
 	const { form, isPending } = useUpdateUsername();
+	// The auth context has no user in single-user mode, so the field would be
+	// blank: fall back to the profile from /users/me.
+	const current = user?.username ?? profile?.username ?? "";
+
+	useEffect(() => {
+		if (current && !form.state.isDirty) form.setFieldValue("username", current);
+	}, [current, form]);
 
 	return (
 		<form
@@ -35,8 +45,7 @@ export function UsernameSection() {
 								selector={(s) => [s.canSubmit, s.isSubmitting] as const}
 							>
 								{([canSubmit, isSubmitting]) => {
-									const isModified =
-										field.state.value !== (user?.username ?? "");
+									const isModified = field.state.value !== current;
 									return (
 										<Button
 											type="submit"
