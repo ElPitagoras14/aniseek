@@ -1,12 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { animeDetailQueryOptions } from "@/features/anime/api";
 import { AnimeDetailSkeleton } from "@/features/anime/components/anime-detail-skeleton";
-import { AnimeHeader } from "@/features/anime/components/anime-header";
-import { AnimePosterPanel } from "@/features/anime/components/anime-poster-panel";
-import { EpisodesTab } from "@/features/anime/components/episodes-tab";
-import { InfoTab } from "@/features/anime/components/info-tab";
+import { AnimeDetailView } from "@/features/anime/components/anime-detail-view";
 
 export const Route = createFileRoute("/_app/anime/$slug")({
 	component: AnimeDetailPage,
@@ -22,11 +18,7 @@ function AnimeDetailPage() {
 	} = useQuery(animeDetailQueryOptions(slug));
 
 	if (isLoading) {
-		return (
-			<div className="px-8 py-6 md:px-12 md:py-8">
-				<AnimeDetailSkeleton />
-			</div>
-		);
+		return <AnimeDetailSkeleton />;
 	}
 
 	if (isError || !anime) {
@@ -39,34 +31,5 @@ function AnimeDetailPage() {
 		);
 	}
 
-	return (
-		<div className="px-6 py-6 md:px-10 md:py-8">
-			<div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12">
-				{/* Left column: 1 unit */}
-				<div>
-					<AnimePosterPanel anime={anime} episodes={anime.episodes} />
-				</div>
-				{/* Right column: 3 units */}
-				<div className="md:col-span-3 flex flex-col gap-3">
-					<AnimeHeader anime={anime} />
-					<Tabs defaultValue="information">
-						<TabsList className="h-auto w-full max-w-sm">
-							<TabsTrigger value="information" className="w-full">
-								Information
-							</TabsTrigger>
-							<TabsTrigger value="episodes" className="w-full">
-								Episodes
-							</TabsTrigger>
-						</TabsList>
-						<TabsContent value="information" className="mt-1">
-							<InfoTab anime={anime} />
-						</TabsContent>
-						<TabsContent value="episodes" className="mt-2">
-							<EpisodesTab animeId={anime.id} episodes={anime.episodes} />
-						</TabsContent>
-					</Tabs>
-				</div>
-			</div>
-		</div>
-	);
+	return <AnimeDetailView anime={anime} />;
 }
