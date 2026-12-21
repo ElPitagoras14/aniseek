@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { Calendar } from "lucide-react";
+import { ArrowRight, Calendar } from "lucide-react";
 import { useMemo } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -31,11 +31,19 @@ export function HomeTodayCalendar({ className }: HomeTodayCalendarProps) {
 
 	return (
 		<HomeEnter i={3} className={`flex flex-col gap-3 ${className ?? ""}`}>
-			<HomeSectionTitle>
-				<Calendar className="size-4 text-muted-foreground" />
-				Today
-				<Badge variant="outline">{today}</Badge>
-			</HomeSectionTitle>
+			<div className="flex items-center justify-between gap-3">
+				<HomeSectionTitle>
+					<Calendar className="size-4 text-muted-foreground" />
+					Today
+					<Badge variant="outline">{today}</Badge>
+				</HomeSectionTitle>
+				<Button variant="ghost" size="sm" asChild>
+					<Link to="/calendar">
+						View calendar
+						<ArrowRight />
+					</Link>
+				</Button>
+			</div>
 			{isLoading ? (
 				<HomeRowsSkeleton rows={1} />
 			) : isError ? (
@@ -44,14 +52,9 @@ export function HomeTodayCalendar({ className }: HomeTodayCalendarProps) {
 					onRetry={() => refetch()}
 				/>
 			) : todaysAnimes.length === 0 ? (
-				<div className="flex flex-col items-start gap-3 rounded-xl border border-dashed p-4 sm:flex-row sm:items-center sm:justify-between">
-					<p className="text-sm text-muted-foreground">
-						No animes airing today.
-					</p>
-					<Button variant="outline" size="sm" asChild>
-						<Link to="/calendar">Browse calendar</Link>
-					</Button>
-				</div>
+				<p className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">
+					No animes airing today.
+				</p>
 			) : (
 				<div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
 					{todaysAnimes.map((anime) => (

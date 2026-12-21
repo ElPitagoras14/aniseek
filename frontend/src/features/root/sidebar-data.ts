@@ -20,7 +20,7 @@ export type NavSection = {
 	url: string;
 	disabled?: boolean;
 	// Where the section lives below the mobile breakpoint; omitted = hidden on mobile
-	mobile?: "bottom" | "account";
+	mobile?: "bottom" | "more";
 	// Hidden below this role. Only a convenience: the backend enforces.
 	minRole?: Role;
 };
@@ -51,7 +51,7 @@ const animeSection: NavSection[] = [
 	},
 	{
 		title: "Calendar",
-		mobile: "bottom",
+		mobile: "more",
 		icon: Calendar,
 		url: "/calendar",
 	},
@@ -72,13 +72,13 @@ const administrationSection: NavSection[] = [
 	},
 	{
 		title: "Storage",
-		mobile: "account",
+		mobile: "more",
 		icon: Database,
 		url: "/storage",
 	},
 	{
 		title: "User Management",
-		mobile: "account",
+		mobile: "more",
 		icon: Users,
 		url: "/user-management",
 		minRole: "admin",
@@ -99,14 +99,14 @@ export const mainNavigationData: NavGroup[] = [
 export const secondaryNavigationData: NavSection[] = [
 	{
 		title: "Instance Settings",
-		mobile: "account",
+		mobile: "more",
 		icon: Settings,
 		url: "/instance-settings",
 		minRole: "admin",
 	},
 	{
 		title: "Profile",
-		mobile: "account",
+		mobile: "more",
 		icon: UserRound,
 		url: "/profile",
 	},
@@ -120,10 +120,26 @@ export const bottomNavigationData: NavSection[] = mainSections.filter(
 	(section) => section.mobile === "bottom",
 );
 
-export const accountNavigationData: NavSection[] = [
-	...secondaryNavigationData,
+// Order of the sections inside the mobile "More" panel; unlisted ones go last
+const moreOrder = [
+	"/calendar",
+	"/storage",
+	"/user-management",
+	"/instance-settings",
+	"/profile",
+];
+
+const moreRank = ({ url }: NavSection) => {
+	const index = moreOrder.indexOf(url);
+	return index === -1 ? moreOrder.length : index;
+};
+
+export const moreNavigationData: NavSection[] = [
 	...mainSections,
-].filter((section) => section.mobile === "account");
+	...secondaryNavigationData,
+]
+	.filter((section) => section.mobile === "more")
+	.sort((a, b) => moreRank(a) - moreRank(b));
 
 export function isVisibleTo(section: NavSection, role: string | undefined) {
 	return !section.minRole || hasRole(role, section.minRole);

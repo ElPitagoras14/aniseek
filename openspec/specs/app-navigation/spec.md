@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Define cómo se navega la aplicación autenticada según el ancho de pantalla: sidebar en tablet y escritorio, y barra inferior con menú de cuenta en teléfono, de modo que en el teléfono cada sección principal quede a un tap y al alcance del pulgar.
+Define cómo se navega la aplicación autenticada según el ancho de pantalla: sidebar en tablet y escritorio, y barra inferior con menú More en teléfono, de modo que en el teléfono cada sección principal quede a un tap y al alcance del pulgar.
 
 Los términos normativos SHALL / SHALL NOT / MUST se mantienen en inglés por ser palabras clave de especificación.
 
