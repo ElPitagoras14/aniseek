@@ -2,6 +2,17 @@
 
 Every release has a `## X.Y.Z` section, where `X.Y.Z` is the content of `VERSION`. The release pipeline publishes that section as the body of the GitHub release, and fails before building anything if it is missing. Earlier releases are summarized below by milestone; the rest are listed in [GitHub Releases](https://github.com/ElPitagoras14/aniseek/releases). Upgrade steps for each milestone are in [`docs/upgrading.md`](docs/upgrading.md).
 
+## 3.5.0
+
+### Added
+
+- **More menu on phones.** The bottom bar now ends with **More**, a panel with Calendar, Storage, User Management, Instance Settings, Profile and Sign out.
+- Home always links to Calendar from the **Today** section.
+
+### Changed
+
+- On phones, Calendar moved from the bottom bar into **More**, and the account button was removed from the header.
+
 ## 3.4.0
 
 ### Added

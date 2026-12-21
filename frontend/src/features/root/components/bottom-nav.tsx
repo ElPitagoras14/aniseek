@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { bottomNavigationData } from "../sidebar-data";
+import { MoreMenu } from "./more-menu";
+import { bottomNavItem, bottomNavPill } from "./nav-item-styles";
 
 // Shown below `md` (768px), the same cut as MOBILE_BREAKPOINT in
 // hooks/use-mobile.ts that the sidebar uses: keep both in sync.
@@ -15,16 +17,19 @@ export function BottomNav() {
 					<li key={section.title}>
 						<Link
 							to={section.url}
-							className="group flex h-full flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors"
+							className={bottomNavItem}
 							activeProps={{ className: "text-foreground" }}
 						>
-							<span className="flex h-7 w-12 items-center justify-center rounded-full transition-colors group-data-[status=active]:bg-sidebar-accent">
+							<span className={bottomNavPill}>
 								<section.icon className="size-5" />
 							</span>
 							<span>{section.title}</span>
 						</Link>
 					</li>
 				))}
+				<li>
+					<MoreMenu />
+				</li>
 			</ul>
 		</nav>
 	);
