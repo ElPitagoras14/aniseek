@@ -9,7 +9,7 @@ Stop depending on a single catalog source. AnimeAV1 stays the primary provider; 
 ## Current state (verified 2026-10-16)
 
 - The backend scrapes only through `AnimeAV1Scraper` (`backend/src/packages/animes/scraper.py`), and `_normalize_anime_id` assumes AnimeAV1 slugs/URLs.
-- `ani-scrapy==0.10.0` is pinned in `backend/pyproject.toml` and `worker/pyproject.toml` (latest on PyPI, published 2026-11-11). The author of `ani-scrapy` is the same as Ani Seek's, so a missing provider or a bug (for example upstream issue #25) can be contributed upstream.
+- `ani-scrapy==0.11.0` is pinned in `backend/pyproject.toml` and `worker/pyproject.toml` (latest on PyPI, published 2026-12-28). The author of `ani-scrapy` is the same as Ani Seek's, so a missing provider or a bug (for example upstream issue #25) can be contributed upstream.
 
 ## Provider facts (from PyPI, the upstream README, releases and issues)
 
@@ -21,10 +21,11 @@ Stop depending on a single catalog source. AnimeAV1 stays the primary provider; 
 | `get_new_episodes` | HTTP | **Browser** | HTTP |
 | `get_table_download_links` | HTTP | **Browser** | HTTP |
 | `get_iframe_download_links` | Browser | **Browser** | HTTP |
-| `get_file_download_link` | Browser | **Browser** | Browser only for UPNShare |
-| Resolvable servers | Streamwish, YourUpload | Streamwish, Mediafire | Pixeldrain, UPNShare |
+| `get_file_download_link` | Browser | **Browser** | Browser only for UPNShare; MP4Upload and TransferIt are HTTP |
+| Resolvable servers | Streamwish, YourUpload | Streamwish, Mediafire | Pixeldrain, UPNShare, MP4Upload, TransferIt |
 | Pagination | no (`total_pages == 1`) | no | yes |
 
+- The worker tries the AnimeAV1 servers in this order: Pixeldrain, TransferIt, MP4Upload. MP4Upload currently returns no link, because the site requires a Cloudflare Turnstile captcha.
 - JKAnime benchmark (README, 2026-04-12): `get_anime_info` about 31 s and `get_iframe_download_links` about 8.8 s.
 - JKAnime-specific releases: only 0.6.0 (iframe download links). Open issue #25: `next_episode_date` uses the current year and can be stale, which affects the calendar.
 - `ani-scrapy doctor` on the maintainer's machine (2026-10-16): Playwright, Chromium and Brave found; jkanime.net and animeav1.com reachable (HTTP 200). This only checks connectivity, not whether the parser works against today's HTML. A real scrape test was not run.
