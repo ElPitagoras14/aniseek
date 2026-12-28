@@ -4,7 +4,7 @@ import time
 from pathlib import Path
 
 import aiohttp
-from ani_scrapy import AnimeAV1Scraper, JKAnimeScraper
+from ani_scrapy import AnimeAV1Scraper, JKAnimeScraper, ScraperError
 from loguru import logger
 
 from config import general_settings
@@ -172,7 +172,8 @@ async def _resolve_download_link(
 ) -> tuple[str, dict[str, str]] | None:
     """Tries scrapers in priority order. Returns the download link with the
     headers the download needs, or None."""
-    # Priority 1: AnimeAV1 -> PDrain, then MP4Upload (needs a Referer)
+    # Priority 1: AnimeAV1 -> PDrain, TransferIt, then MP4Upload. MP4Upload
+    # currently resolves to None (Turnstile captcha), so it goes last.
     try:
         async with AnimeAV1Scraper(
             executable_path=general_settings.BRAVE_PATH
@@ -181,17 +182,21 @@ async def _resolve_download_link(
             logger.debug(
                 f"[{job_id}] AnimeAV1 servers: {[link.server for link in info.download_links]}"
             )
-            for target in ("pdrain", "mp4upload"):
+            for target in ("pdrain", "transferit", "mp4upload"):
                 for link in info.download_links:
                     if link.server.lower() != target:
                         continue
                     logger.debug(f"[{job_id}] Trying AnimeAV1/{target}")
-                    file_link = await scraper.get_file_download_link(link)
+                    try:
+                        file_link = await scraper.get_file_download_link(link)
+                    except ScraperError as e:
+                        logger.warning(f"[{job_id}] AnimeAV1/{target} failed: {e}")
+                        continue
                     if file_link:
                         headers = MP4UPLOAD_HEADERS if target == "mp4upload" else {}
                         return file_link, headers
     except Exception as e:
-        logger.warning(f"[{job_id}] AnimeAV1 (PDrain/MP4Upload) failed: {e}")
+        logger.warning(f"[{job_id}] AnimeAV1 (PDrain/TransferIt/MP4Upload) failed: {e}")
 
     # Priority 2 & 3: JKAnime -> Mediafire / Streamwish (table)
     try:
