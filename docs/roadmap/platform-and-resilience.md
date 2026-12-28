@@ -47,4 +47,4 @@ The MCP does not return file URLs, so the MCP does not widen this surface.
 
 ## Dependencies
 
-- `ani-scrapy` is pinned to `==0.10.0` in `backend/` and `worker/`. Review upstream releases regularly and watch for the removal of AnimeFLV.
+- `ani-scrapy` is pinned to `==0.11.0` in `backend/` and `worker/`. Review upstream releases regularly and watch for the removal of AnimeFLV.
