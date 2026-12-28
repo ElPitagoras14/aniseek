@@ -10,6 +10,7 @@ from loguru import logger
 from config import general_settings
 from db import (
     get_episode_franchise_and_season,
+    get_episode_size,
     update_episode_size,
     update_episode_status,
 )
@@ -47,16 +48,20 @@ async def _finalize_franchise_download(franchise_id: str | None) -> None:
 async def _server_supports_range(
     url: str, headers: dict | None = None
 ) -> tuple[bool, int | None]:
+    """Asks for the first byte. Returns (supported, total file size).
+
+    Accept-Ranges is not reliable: TransferIt's host honors Range without
+    sending it.
+    """
     try:
         timeout = aiohttp.ClientTimeout(total=10)
         async with aiohttp.ClientSession(timeout=timeout) as session:
-            async with session.head(
-                url, headers=headers, allow_redirects=True
+            async with session.get(
+                url, headers={**(headers or {}), "Range": "bytes=0-0"}
             ) as response:
-                accept_ranges = response.headers.get("Accept-Ranges", "").lower()
-                content_length = int(response.headers.get("Content-Length", 0))
-                if accept_ranges == "bytes" and content_length > 0:
-                    return True, content_length
+                total = response.headers.get("Content-Range", "").rpartition("/")[2]
+                if response.status == 206 and total.isdigit():
+                    return True, int(total)
     except Exception as e:
         logger.warning(f"Error checking Range support: {e}")
     return False, None
@@ -91,7 +96,10 @@ async def _download_file(
     )
 
     if supports_range and file_exists:
-        if downloaded < (total_size or 0):
+        if await get_episode_size(anime_id, episode_number) != total_size:
+            # The partial file may come from another server's file.
+            logger.debug(f"[{job_id}] Remote size changed, downloading from start")
+        elif downloaded < (total_size or 0):
             resume_mode = True
             headers["Range"] = f"bytes={downloaded}-"
             logger.debug(f"[{job_id}] Resuming from byte {downloaded}/{total_size}")
@@ -112,6 +120,9 @@ async def _download_file(
         async with aiohttp.ClientSession(timeout=timeout) as session:
             async with session.get(download_link, headers=headers) as response:
                 response.raise_for_status()
+                if resume_mode and response.status != 206:
+                    resume_mode = False
+                    downloaded = 0
                 total_size = (
                     int(response.headers.get("Content-Length", 0)) + downloaded
                 )
