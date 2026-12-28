@@ -101,6 +101,13 @@ async def update_episode_size(anime_id: str, episode_number: int, size: int) -> 
     )
 
 
+async def get_episode_size(anime_id: str, episode_number: int) -> int | None:
+    return await fetch_val(
+        "SELECT size FROM episodes WHERE anime_id = :anime_id AND ep_number = :ep_number",
+        {"anime_id": anime_id, "ep_number": episode_number},
+    )
+
+
 async def get_started_download_count(franchise_id: str) -> int:
     return (
         await fetch_val(

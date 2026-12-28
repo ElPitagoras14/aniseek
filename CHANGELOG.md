@@ -2,6 +2,16 @@
 
 Every release has a `## X.Y.Z` section, where `X.Y.Z` is the content of `VERSION`. The release pipeline publishes that section as the body of the GitHub release, and fails before building anything if it is missing. Earlier releases are summarized below by milestone; the rest are listed in [GitHub Releases](https://github.com/ElPitagoras14/aniseek/releases). Upgrade steps for each milestone are in [`docs/upgrading.md`](docs/upgrading.md).
 
+## 3.6.1
+
+### Changed
+
+- **Interrupted TransferIt downloads resume.** The worker now checks range support by requesting the first byte instead of trusting the `Accept-Ranges` header, which TransferIt's file host does not send.
+
+### Fixed
+
+- **A retry no longer mixes files from two servers.** The worker resumes a partial file only when the remote size matches the size saved by the previous attempt; otherwise it downloads from the start. It also starts over if the server ignores the resume request.
+
 ## 3.6.0
 
 ### Added
