@@ -128,7 +128,7 @@ wheels = [
 
 [[package]]
 name = "ani-scrapy"
-version = "0.10.0"
+version = "0.11.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
@@ -140,9 +140,9 @@ dependencies = [
     { name = "rich" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/8c/d6/84ac15159784aa2a9f8b7edd931ec487b59434ec8620298e7e71e1e99aff/ani_scrapy-0.10.0.tar.gz", hash = "sha256:3776ab39d6d8c5579a433c37a9e5c80f4541623cdb008f1c2565bae65313a612", size = 40052, upload-time = "2026-11-11T06:10:07.8Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/02/be/b343cfd207e17d3e0ba23841ef58cb0a93ef3a80e599b485ddec8a5496e6/ani_scrapy-0.11.0.tar.gz", hash = "sha256:29d08404f43f9f90e64b151b38e08ff0f426df7f304e6b699fe4ee71256f8358", size = 41670, upload-time = "2026-12-28T22:50:45.767Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/17/27/ec63dfae9017e2b55208299ec3d2cf3394ab184f014c3ea29d6cb4d88ce3/ani_scrapy-0.10.0-py3-none-any.whl", hash = "sha256:8016fc767bd29fe251a60ed094e34d9b1d333533ba48c06b17bc9a22335c551b", size = 40403, upload-time = "2026-11-11T06:10:06.751Z" },
+    { url = "https://files.pythonhosted.org/packages/ad/04/c9c02134a85855c398999aec9418d580ccd5ab7cde4c679c8e1acc50cae2/ani_scrapy-0.11.0-py3-none-any.whl", hash = "sha256:4b234471ec1b048f6e68af1246d5d87f34734aca2fd6640bf9f9eb995143d7e3", size = 41634, upload-time = "2026-12-28T22:50:44.981Z" },
 ]
 
 [[package]]
@@ -164,7 +164,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "aiohttp", specifier = ">=3.9.0" },
-    { name = "ani-scrapy", specifier = "==0.10.0" },
+    { name = "ani-scrapy", specifier = "==0.11.0" },
     { name = "dramatiq", extras = ["redis"], specifier = ">=1.19.0" },
     { name = "loguru", specifier = ">=0.7.3" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.2.0" },
