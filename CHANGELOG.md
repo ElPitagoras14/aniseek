@@ -2,6 +2,22 @@
 
 Every release has a `## X.Y.Z` section, where `X.Y.Z` is the content of `VERSION`. The release pipeline publishes that section as the body of the GitHub release, and fails before building anything if it is missing. Earlier releases are summarized below by milestone; the rest are listed in [GitHub Releases](https://github.com/ElPitagoras14/aniseek/releases). Upgrade steps for each milestone are in [`docs/upgrading.md`](docs/upgrading.md).
 
+## 3.6.0
+
+### Added
+
+- **The worker downloads from TransferIt.** When AnimeAV1 offers no Pixeldrain link for an episode, the worker now tries its TransferIt link. The order is Pixeldrain, TransferIt, MP4Upload, and then JKAnime.
+
+### Changed
+
+- **`ani-scrapy` is now 0.11.0** in the API and the worker (it was 0.10.0). Nothing in the API needed to change.
+- If one AnimeAV1 server fails with a scraper error, the worker now tries the next one instead of going straight to JKAnime.
+
+### Known limitations
+
+- **MP4Upload downloads do not work at the moment.** The site now requires a Cloudflare Turnstile captcha, so `ani-scrapy` returns no link for it. The worker keeps it as the last AnimeAV1 attempt and does not try to bypass the captcha.
+- **An interrupted TransferIt download starts over.** Its file host does not advertise range support, so the worker does not resume the partial file.
+
 ## 3.5.0
 
 ### Added
