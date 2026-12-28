@@ -104,6 +104,9 @@ async def _download_file(
             f"[{job_id}] Server does not support Range, full download required"
         )
 
+    if not resume_mode:
+        downloaded = 0
+
     try:
         timeout = aiohttp.ClientTimeout(connect=10, sock_read=300)
         async with aiohttp.ClientSession(timeout=timeout) as session:

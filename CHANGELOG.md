@@ -13,6 +13,10 @@ Every release has a `## X.Y.Z` section, where `X.Y.Z` is the content of `VERSION
 - **`ani-scrapy` is now 0.11.0** in the API and the worker (it was 0.10.0). Nothing in the API needed to change.
 - If one AnimeAV1 server fails with a scraper error, the worker now tries the next one instead of going straight to JKAnime.
 
+### Fixed
+
+- **Wrong size after restarting a download.** When an interrupted download started over instead of resuming, the partial file's size was added to the total, so the episode size and the progress were wrong.
+
 ### Known limitations
 
 - **MP4Upload downloads do not work at the moment.** The site now requires a Cloudflare Turnstile captcha, so `ani-scrapy` returns no link for it. The worker keeps it as the last AnimeAV1 attempt and does not try to bypass the captcha.
